@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skills Manager - Web版</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="data:,">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <header>
+            <h1>🚀 Skills Manager <span style="font-size: 0.8em; color: #666;">Web版</span></h1>
+            <div class="header-actions">
+                <button id="selectDirBtn" class="btn btn-primary">📂 选择项目目录</button>
+                <button id="manageSourcesBtn" class="btn btn-secondary">📂 管理源</button>
+                <button id="refreshBtn" class="btn btn-secondary">🔄 刷新</button>
+            </div>
+        </header>
+
+        <!-- 当前目录提示 -->
+        <div id="directoryInfo" class="directory-info hidden">
+            <span id="currentDirText">未选择目录</span>
+        </div>
+
+        <!-- 搜索和筛选 -->
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="搜索 skills...">
+            <select id="filterScope">
+                <option value="all">所有作用域</option>
+            </select>
+            <select id="filterStatus">
+                <option value="all">全部状态</option>
+                <option value="enabled">已启用</option>
+                <option value="disabled">已禁用</option>
+                <option value="favorite">已收藏</option>
+            </select>
+        </div>
+
+        <!-- 主内容区 -->
+        <div class="main-content">
+            <!-- 首次使用提示 -->
+            <div id="welcomeScreen" class="welcome-screen">
+                <div class="welcome-content">
+                    <h2>👋 欢迎使用 Skills Manager Web版</h2>
+                    <p>这是纯前端版本，支持 Windows、macOS 和 Linux</p>
+                    <div class="welcome-steps">
+                        <div class="step">
+                            <span class="step-number">1</span>
+                            <div class="step-text">
+                                <h3>选择项目目录</h3>
+                                <p>点击"选择项目目录"按钮，选择包含 .codebuddy/skills 的项目根目录</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <span class="step-number">2</span>
+                            <div class="step-text">
+                                <h3>浏览和管理 Skills</h3>
+                                <p>自动扫描并显示所有 Skills，支持启用/禁用、收藏等功能</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <span class="step-number">3</span>
+                            <div class="step-text">
+                                <h3>配置自动保存</h3>
+                                <p>所有配置保存在浏览器本地数据库中，下次访问自动加载</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="browser-support">
+                        <h3>🌐 浏览器支持</h3>
+                        <ul>
+                            <li>✅ Chrome/Edge: 完全支持（推荐）</li>
+                            <li>✅ Firefox: 完全支持（推荐）</li>
+                            <li>⚠️ Safari: 有限支持（macOS 15.2+）</li>
+                            <li>❌ 其他浏览器: 不支持文件系统访问</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skills 列表 -->
+            <div id="skillsList" class="skills-list hidden">
+                <div class="loading">加载中...</div>
+            </div>
+
+            <!-- Skill 详情 -->
+            <div id="skillDetail" class="skill-detail hidden">
+                <button id="closeDetail" class="btn btn-secondary">← 返回</button>
+                <div id="skillDetailContent"></div>
+            </div>
+        </div>
+
+        <!-- 状态栏 -->
+        <footer>
+            <span id="statusBar">就绪</span>
+        </footer>
+    </div>
+
+    <!-- 源管理模态框 -->
+    <div id="sourcesModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📂 管理 Skills 源</h2>
+                <button class="btn-close" onclick="closeSourcesModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <div id="sourcesList" class="sources-list"></div>
+                <button id="addSourceBtn" class="btn btn-primary">+ 添加自定义源</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

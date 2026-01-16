@@ -1,0 +1,82 @@
+Skills Manager Web - Quick Start Guide
+======================================
+
+How to Run:
+-----------
+
+Option 1: Direct Open (Recommended)
+------------------------------------
+1. Double-click index.html
+2. Open in Chrome, Edge, or Firefox
+3. Click "Select Project Directory"
+4. Start using!
+
+Option 2: Windows
+----------------
+Double-click start.bat
+
+Option 3: Mac/Linux
+------------------
+Run: ./start.sh
+
+Option 4: Local Server
+----------------------
+Run: python -m http.server 8000
+Visit: http://localhost:8000
+
+
+Browser Support:
+---------------
+✓ Chrome 86+
+✓ Edge 86+
+✓ Firefox 103+
+✗ Safari (limited support)
+
+Recommended: Chrome, Edge, or Firefox
+
+
+Project Structure:
+------------------
+Your project should have:
+.codebuddy/skills/
+  skill-1/SKILL.md
+  skill-2/SKILL.md
+.cursor/skills/
+  skill-3/SKILL.md
+skills/
+  skill-4/SKILL.md
+
+
+Features:
+---------
+- Browse and manage Skills
+- Search and filter Skills
+- Enable/Disable Skills
+- Favorite Skills
+- View Skill details
+- Add custom sources
+
+
+Configuration:
+--------------
+All settings are automatically saved in your browser's IndexedDB.
+Configuration persists across sessions.
+
+
+Troubleshooting:
+----------------
+Q: Browser not supported?
+A: Use Chrome, Edge, or Firefox latest version.
+
+Q: No Skills showing?
+A: Check that .codebuddy/skills folder exists and contains SKILL.md files.
+
+Q: Configuration lost?
+A: Clearing browser data will delete IndexedDB configuration.
+
+
+Version: 1.0.0
+Release Date: 2026-01-16
+
+
+For more information, see README.md
